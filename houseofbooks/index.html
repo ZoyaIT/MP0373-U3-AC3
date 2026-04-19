@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>House of Books</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- PANTALLA DE LOGIN -->
+  <div id="loginScreen">
+    <h1>📚 House of Books</h1>
+    
+    <div id="loginBox">
+      <h2>Iniciar Sessió</h2>
+      <input type="text" id="username" placeholder="Usuari">
+      <input type="password" id="password" placeholder="Contrasenya">
+      <button id="loginBtn">Entrar</button>
+      <p id="loginError" class="error"></p>
+      
+      <hr>
+      <p>No tens compte? <button id="showRegisterBtn" class="link-btn">Registra't</button></p>
+    </div>
+
+    <div id="registerBox" style="display:none">
+      <h2>Registrar-se</h2>
+      <input type="text" id="regUsername" placeholder="Usuari">
+      <input type="password" id="regPassword" placeholder="Contrasenya">
+      <input type="password" id="regConfirm" placeholder="Confirma contrasenya">
+      <button id="registerBtn">Registrar</button>
+      <p id="registerError" class="error"></p>
+      
+      <hr>
+      <p>Ja tens compte? <button id="showLoginBtn" class="link-btn">Inicia sessió</button></p>
+    </div>
+  </div>
+
+  <!-- PANEL PRINCIPAL (només visible després del login) -->
+  <div id="dashboard" style="display:none">
+    <div class="header">
+      <h2>Els meus llibres</h2>
+      <div>
+        <span id="userName"></span>
+        <button id="logoutBtn" class="logout">Sortir</button>
+      </div>
+    </div>
+
+    <!-- Formulari per afegir/editar llibres -->
+    <div class="form-book">
+      <input type="hidden" id="bookId">
+      <input type="text" id="title" placeholder="Títol del llibre">
+      <input type="text" id="author" placeholder="Autor">
+      <input type="number" id="year" placeholder="Any">
+      <button id="saveBtn">Guardar llibre</button>
+      <button id="cancelBtn" class="cancel">Cancel·lar</button>
+    </div>
+
+    <!-- Llista de llibres -->
+    <div id="booksList"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
